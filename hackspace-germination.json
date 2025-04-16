@@ -1,0 +1,32 @@
+{
+    "pump": {
+        "tasmota_hostname": "tasmota-95cbfb-3067.local",
+        "min_power_w": 9.0,
+        "max_power_w": 15.0,
+        "floods": [
+            {
+                "start": "06:00:00",
+                "duration": "5m"
+            },
+            {
+                "start": "11:00:00",
+                "duration": "5m"
+            },
+            {
+                "start": "16:00:00",
+                "duration": "5m"
+            },
+            {
+                "start": "21:00:00",
+                "duration": "5m"
+            }
+        ]
+    },
+    "light": {
+        "tasmota_hostname": "hydro-lights.local",
+        "min_power_w": 150.0,
+        "max_power_w": 160.0,
+        "start": "06:00",
+        "end": "21:00"
+    }
+}
