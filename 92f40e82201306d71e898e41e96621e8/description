@@ -2,6 +2,15 @@ when a pump runs dry, power consumption drops
 
 When the pump runs submerged it draws about 7-8W.
 
-When its runs dry it draws about 5W.
+When its runs dry it draws about 4-5W.
+
+Different tasmota devices report different power readings for "i'm
+pumping water" and "i'm running dry", but all of them seem to be about
+1-2 W lower when dry.
 
 Detect this in software and take corrective action.
+
+Maybe have a learning phase where the software (or a human) measures
+the "i'm pumping water" power level and records it in the config file,
+for each pump. After that anything below the low threshold triggers a
+notification to the human: "help! i need more water!".
