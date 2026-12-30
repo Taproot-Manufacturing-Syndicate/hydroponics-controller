@@ -119,6 +119,11 @@ async fn handle_power_on_period(
     println!("{name} on");
 
     // Monitor power while on.
+    //
+    // FIXME: The observed power reading is pretty noisy on Sonoff S31
+    // with Tasmota. The accumulated energy we read at the end seems
+    // more reliable.
+    //
     // FIXME: shut down if it does something weird?
     let ten_seconds = std::time::Duration::from_secs(10);
     let mut observed_min_power_w: Option<f32> = None;
