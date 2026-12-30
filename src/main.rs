@@ -116,7 +116,7 @@ async fn handle_power_on_period(
     };
 
     tasmota_device.power_on().await.unwrap();
-    notify(&format!("{name} on"));
+    println!("{name} on");
 
     // Monitor power while on.
     // FIXME: shut down if it does something weird?
@@ -159,8 +159,6 @@ async fn handle_power_on_period(
         (Some(start_energy), Some(final_energy)) => {
             let energy = final_energy - start_energy;
             let avg_power = 1000.0 * energy / on_hours;
-            println!("{name} consumed {:.6} kWh during this on-period", energy);
-            println!("{name} averaged {:.1} W during this on-period", avg_power);
             let min = {
                 match observed_min_power_w {
                     Some(w) => format!("{w:.1} W"),
@@ -174,19 +172,18 @@ async fn handle_power_on_period(
                 }
             };
             notify(&format!(
-                "{name} off, was on for {}, consumed {:.6} kWh (min={min}, avg={:.1} W, max={max})",
+                "{name} ran for {}, avg {:.1} W (min draw: {min}, max draw: {max})",
                 timedelta_to_str(&on_time),
-                energy,
                 avg_power,
             ));
             if avg_power < min_power_w {
                 notify(&format!(
-                    "{name} power was {avg_power:.1} (< min {min_power_w:.1})"
+                    "*** {name} power consumption was low! (avg {avg_power:.1} < min {min_power_w:.1})"
                 ));
             }
             if avg_power > max_power_w {
                 notify(&format!(
-                    "{name} power is {avg_power:.1} (> max {max_power_w:.1})"
+                    "*** {name} power consumption was high! (avg {avg_power:.1} > max {max_power_w:.1})"
                 ));
             }
         }
@@ -283,6 +280,8 @@ async fn main() {
     )
     .expect("JSON resolves to Config");
     println!("config: {config:#?}");
+
+    notify("hydroponic controller starting");
 
     let mut set = tokio::task::JoinSet::<()>::new();
 
